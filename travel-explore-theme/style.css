@@ -1,0 +1,89 @@
+/*
+Theme Name: Travel Explore
+Author: Personal Project
+Description: Advanced responsive travel WordPress theme with Bootstrap, navigation, slider, sidebar, search and custom page templates.
+Version: 1.0
+Text Domain: travel-explore
+*/
+
+/* GENERAL */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #172b45;
+    background: #fff;
+    line-height: 1.6;
+}
+a { color: #0866b5; text-decoration: none; }
+a:hover { color: #064f91; }
+img { max-width: 100%; height: auto; }
+.site-container { width: min(1200px, 92%); margin: 0 auto; }
+
+/* TOP BAR + HEADER */
+.top-bar { background: #172b45; color: #fff; padding: 8px 0; font-size: 13px; }
+.site-header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: relative; z-index: 5; }
+.header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.site-branding a { color: #0866b5; font-size: 30px; font-weight: 800; }
+.site-tagline { display: block; color: #64748b; font-size: 12px; margin-top: -5px; }
+.main-navigation ul { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.main-navigation li a { display: block; padding: 10px 14px; color: #172b45; font-weight: 700; border-radius: 5px; }
+.main-navigation li a:hover, .main-navigation .current-menu-item a { background: #0878d1; color: #fff; }
+
+/* SLIDER */
+.travel-slider { position: relative; min-height: 410px; overflow: hidden; background: #173957; }
+.slide { min-height: 410px; display: none; align-items: center; background-size: cover; background-position: center; color: #fff; }
+.slide.active { display: flex; }
+.slide-content { width: min(1200px, 92%); margin: auto; padding: 55px 0; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.slide-content h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 800; margin: 0 0 10px; }
+.slide-content p { font-size: clamp(18px, 2vw, 25px); margin: 0 0 18px; }
+.travel-button { display: inline-block; background: #0878d1; color: #fff; padding: 11px 23px; border-radius: 6px; font-weight: 700; text-shadow: none; }
+.travel-button:hover { background: #064f91; color: #fff; }
+.slider-arrow { position: absolute; top: 48%; border: 0; border-radius: 50%; width: 42px; height: 42px; background: rgba(0,0,0,.55); color: #fff; font-size: 25px; cursor: pointer; }
+.slider-prev { left: 18px; } .slider-next { right: 18px; }
+
+/* CONTENT */
+.section-block { padding: 42px 0; }
+.section-title { font-size: 29px; font-weight: 800; margin: 0 0 24px; }
+.post-card { height: 100%; border: 1px solid #e5eaf0; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,.07); }
+.post-card img { width: 100%; height: 210px; object-fit: cover; }
+.post-card-body { padding: 17px; }
+.post-card h2, .post-card h3 { font-size: 20px; margin: 0 0 8px; }
+.post-meta { color: #64748b; font-size: 13px; }
+.content-layout { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(250px, 1fr); gap: 30px; padding: 40px 0; }
+.entry-content { overflow-wrap: anywhere; }
+.entry-title { font-size: 34px; margin: 0 0 12px; }
+
+/* SIDEBAR + SEARCH */
+.widget { border: 1px solid #e5eaf0; border-radius: 7px; overflow: hidden; margin-bottom: 22px; background: #fff; }
+.widget-title { background: #0866b5; color: #fff; font-size: 18px; padding: 11px 15px; margin: 0; }
+.widget-content { padding: 15px; }
+.widget ul { margin: 0; padding-left: 19px; }
+.search-form { display: flex; gap: 7px; }
+.search-form input[type="search"] { min-width: 0; width: 100%; padding: 10px; border: 1px solid #ccd5df; border-radius: 5px; }
+.search-form button { border: 0; padding: 10px 14px; background: #0878d1; color: #fff; border-radius: 5px; cursor: pointer; }
+
+/* GALLERY */
+.travel-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery-tile { overflow: hidden; border-radius: 8px; background: #f1f5f9; }
+.gallery-tile img { display: block; width: 100%; height: 230px; object-fit: cover; transition: transform .3s; }
+.gallery-tile:hover img { transform: scale(1.04); }
+
+/* FOOTER */
+.site-footer { background: #172b45; color: #fff; padding: 35px 0 18px; margin-top: 35px; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-footer a { color: #fff; }
+.copyright { border-top: 1px solid rgba(255,255,255,.2); margin-top: 22px; padding-top: 15px; text-align: center; font-size: 13px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header-inner { flex-direction: column; padding: 16px 0; }
+    .main-navigation ul { justify-content: center; }
+    .content-layout { grid-template-columns: 1fr; }
+    .travel-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .slide, .travel-slider { min-height: 340px; }
+}
+@media (max-width: 480px) {
+    .travel-gallery-grid { grid-template-columns: 1fr; }
+    .slider-arrow { width: 34px; height: 34px; }
+}
